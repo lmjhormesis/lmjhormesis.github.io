@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SPRA Ajaccio</title>
+  <meta name="description" content="Aide-mémoire faune du SPRA à l'aéroport d'Ajaccio (LFKJ), utilisable sans réseau.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'none'">
+
+  <meta name="theme-color" content="#F7F6F2">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lmjhormesis.github.io/spra/">
+  <meta property="og:title" content="SPRA Ajaccio · LFKJ">
+  <meta property="og:description" content="Aide-mémoire faune non officiel, utilisable sans réseau. À installer sur Android ou iPhone.">
+  <meta property="og:image" content="https://lmjhormesis.github.io/spra/icons/icon-512.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SPRA Ajaccio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/app.css">
+
+  <script defer src="js/donnees.js"></script>
+  <script defer src="js/outils.js"></script>
+  <script defer src="js/icones.js"></script>
+  <script defer src="js/silhouettes.js"></script>
+  <script defer src="js/base.js"></script>
+  <script defer src="js/photos.js"></script>
+  <script defer src="js/echange.js"></script>
+  <script defer src="js/composants.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/ecrans/actuel.js"></script>
+  <script defer src="js/ecrans/registre.js"></script>
+  <script defer src="js/ecrans/fiche.js"></script>
+  <script defer src="js/ecrans/edition.js"></script>
+  <script defer src="js/ecrans/saisie.js"></script>
+  <script defer src="js/ecrans/carnet.js"></script>
+  <script defer src="js/ecrans/cohabitation.js"></script>
+  <script defer src="js/ecrans/reglages.js"></script>
+  <script defer src="js/ecrans/importer.js"></script>
+</head>
+<body>
+  <header id="entete"></header>
+  <main id="vue" tabindex="-1"><noscript>Cette appli a besoin de JavaScript pour fonctionner.</noscript></main>
+  <nav id="onglets" aria-label="Navigation principale">
+    <a href="#/actuel" data-onglet="actuel"><svg class="ico"></svg><span>Actuel</span></a>
+    <a href="#/registre" data-onglet="registre"><svg class="ico"></svg><span>Registre</span></a>
+    <a href="#/cohabitation" data-onglet="cohabitation"><svg class="ico"></svg><span>Cohabitation</span></a>
+    <a href="#/carnet" data-onglet="carnet"><svg class="ico"></svg><span>Carnet</span></a>
+  </nav>
+  <div id="feuille"></div>
+  <div id="messages" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "SPRA Ajaccio · LFKJ",
+  "short_name": "SPRA Ajaccio",
+  "description": "Aide-mémoire faune du SPRA à l'aéroport d'Ajaccio (LFKJ), utilisable sans réseau.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#2E5A44",
+  "background_color": "#F7F6F2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Noter une observation", "short_name": "Noter", "url": "./#/carnet", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Chercher une espèce", "short_name": "Registre", "url": "./#/registre", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
