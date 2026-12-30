@@ -1,17 +1,106 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mosalia</title><style>
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(120% 420px at 50% 0, #17204a 0, #0b1026 100%) no-repeat #0b1026; color: #efe6d2; font: 18px/1.6 system-ui, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-h1 { font: 400 clamp(1.6rem, 8vw, 2rem)/1.2 Georgia, 'Noto Serif CJK JP', serif; color: #f2d58a; margin: 24px 0 8px; hyphens: auto; overflow-wrap: break-word; }
-h2 { font-size: 1.12rem; color: #f2d58a; margin: 28px 0 4px; }
-p { margin: 0; }
-.maj { color: #aab2d8; font-size: .95rem; }
-a { color: #9cc4f5; overflow-wrap: anywhere; }
-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-nav button { background: #1b2350; color: #dfe4f7; border: 1px solid #39427a; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .95rem; cursor: pointer; }
-nav button[aria-pressed="true"] { background: #e3b04b; border-color: #e3b04b; color: #2a1b05; font-weight: 700; }
-nav button:focus-visible, a:focus-visible { outline: 3px solid #9cc4f5; outline-offset: 2px; }
-</style></head>
-<body><main><h1>Mosalia</h1><p class="maj">LMJ Hormesis Gaming</p><p lang="fr" style="margin-top:20px">Un puzzle de blocs : pose les pièces, efface les lignes et dévoile l’image cachée dessous.<br><a href="mosalia/confidentialite/#fr">Politique de confidentialité</a></p><p lang="en" style="margin-top:20px">A block puzzle: fit the pieces, clear the lines and uncover the picture hidden below.<br><a href="mosalia/confidentialite/#en">Privacy policy</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LMJ Hormesis Gaming — Studio indépendant de jeux mobile</title>
+  <meta name="description" content="Studio indépendant de jeux mobile pensés pour jouer à son rythme, hors connexion et sans pay-to-win. Premier jeu : Mosalia.">
+  <meta name="theme-color" content="#0b1026">
+  <link rel="icon" type="image/png" href="commun/favicon-48.png">
+  <link rel="canonical" href="https://lmjhormesis.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LMJ Hormesis Gaming — Studio indépendant de jeux mobile">
+  <meta property="og:description" content="Des jeux mobile sans chrono, hors connexion et sans pay-to-win. Premier jeu : Mosalia.">
+  <meta property="og:url" content="https://lmjhormesis.github.io/">
+  <meta property="og:image" content="https://lmjhormesis.github.io/mosalia/images/partage.jpg">
+  <link rel="stylesheet" href="commun/style.css">
+</head>
+<body data-page="studio">
+  <a class="lien-evitement" href="#contenu" data-i18n="skip">Aller au contenu principal</a>
+
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="marque" href="./" data-nav-href="./" aria-current="page">
+        <img class="marque-logo" src="commun/logo.webp" alt="Logo LMJ Hormesis Gaming" width="34" height="34">
+        <span class="marque-nom">LMJ Hormesis Gaming</span>
+      </a>
+
+      <nav class="nav-outils" aria-label="Navigation principale">
+        <a class="nav-lien" href="mosalia/" data-nav-href="mosalia/" data-i18n="nav_mosalia">Mosalia</a>
+        <div class="selecteur-langue" role="group" aria-label="Langue">
+          <button type="button" class="btn-langue" data-set-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="btn-langue" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="conteneur studio-hero">
+      <div class="studio-entete-logo">
+        <img class="studio-logo-grand" src="commun/logo.webp" alt="" width="58" height="58" aria-hidden="true">
+        <div>
+          <p class="surtitre" data-i18n="studio_eyebrow">Studio indépendant · Jeux mobile</p>
+          <h1 data-i18n="studio_h1">Des jeux pensés pour jouer à ton rythme</h1>
+        </div>
+      </div>
+      <!-- Texte modifiable à tout moment dans commun/site.js (STUDIO_CONFIG.bio) -->
+      <p id="studio-bio-text" class="studio-bio">
+        LMJ Hormesis Gaming est un studio indépendant de jeux pour téléphone. Son premier jeu, Mosalia, est un puzzle de blocs où chaque ligne effacée dévoile une image. On y joue à son rythme, sans chrono et sans connexion. Les achats prévus changent l’apparence du jeu ou retirent les pubs : aucun ne rend plus fort.
+      </p>
+    </section>
+
+    <div class="separateur" aria-hidden="true"><span class="losange"></span></div>
+
+    <section class="section" id="jeux" aria-labelledby="catalogue-heading">
+      <div class="conteneur">
+        <p id="catalogue-eyebrow" class="surtitre" data-i18n="studio_catalogue_eyebrow_one">Premier jeu</p>
+        <h2 id="catalogue-heading" data-i18n="studio_catalogue_h2_one">Mosalia : puzzle de blocs sur Android</h2>
+
+        <!-- Catalogue rendu et maintenu depuis commun/site.js (CATALOGUE_JEUX).
+             Contenu statique ci-dessous conservé comme secours sans JavaScript. -->
+        <div id="catalogue-jeux" class="catalogue-liste un-jeu">
+          <article class="carte-jeu">
+            <a class="carte-jeu-visuel" href="mosalia/">
+              <img src="mosalia/images/banniere.webp" alt="Bannière de Mosalia : rosace, nom du jeu et grille de puzzle révélant un chien" width="1024" height="500">
+            </a>
+            <div class="carte-jeu-corps">
+              <span class="pastille pastille-statut">Test fermé · Android</span>
+              <h3>Mosalia</h3>
+              <p>Pose les pièces, efface les lignes et dévoile l’image cachée dessous.</p>
+              <ul class="pastilles">
+                <li class="pastille">Puzzle de blocs</li>
+                <li class="pastille">Sans chrono</li>
+                <li class="pastille">Hors connexion</li>
+                <li class="pastille">Zéro pay-to-win</li>
+              </ul>
+              <div class="actions">
+                <a class="principal" href="mosalia/">Découvrir Mosalia</a>
+                <a class="secondaire" href="mosalia/jouer/">Essayer dans le navigateur</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-interne">
+      <div class="pied-marque">
+        <img src="commun/logo.webp" alt="" width="26" height="26" aria-hidden="true">
+        <span>LMJ Hormesis Gaming</span>
+      </div>
+      <div class="pied-liens">
+        <a href="mailto:lmj.hormesis@gmail.com">lmj.hormesis@gmail.com</a>
+        <a href="mosalia/" data-nav-href="mosalia/" data-i18n="nav_mosalia">Mosalia</a>
+        <a href="mosalia/confidentialite/#fr" data-privacy-base="mosalia/confidentialite/" data-i18n="footer_privacy">Confidentialité</a>
+        <!-- Emplacement prévu pour les futures mentions légales et conditions d'utilisation -->
+        <span data-i18n="footer_legal_note">Mentions légales à venir</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="commun/site.js" defer></script>
+</body>
+</html>
