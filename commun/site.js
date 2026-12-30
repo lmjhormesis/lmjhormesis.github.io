@@ -114,8 +114,6 @@ const TEXTES = {
     nav_mosalia: "Mosalia",
     footer_privacy: "Confidentialité",
     footer_legal_note: "Mentions légales à venir",
-    copy_email: "Copier lmj.hormesis@gmail.com",
-    copied_email: "Adresse copiée",
 
     /* Accueil studio */
     studio_meta_title: "LMJ Hormesis Gaming — Studio indépendant de jeux mobile",
@@ -138,7 +136,7 @@ const TEXTES = {
     mosalia_cta_browser: "Essayer dans le navigateur",
     mosalia_reassurance: "Android 7.0+ · Gratuit en test fermé · Sans compte · Hors connexion",
     mosalia_reassurance_live: "Android 7.0+ · Sans compte · Hors connexion · Zéro pay-to-win",
-    mosalia_mailto_help: "Ouvre un message pré-rempli pour recevoir ton invitation au test fermé sur Google Play.",
+    mosalia_mailto_help: "Ouvre un message pré-rempli pour recevoir ton invitation au test fermé sur Google Play. Rien ne s’ouvre ? Écris à lmj.hormesis@gmail.com.",
     mosalia_optin_help: "Ouvre la page officielle d’inscription au test fermé Google Play.",
     mosalia_zoom_hint: "Agrandir la capture d’écran",
     mosalia_zoom_close: "Fermer l’aperçu",
@@ -210,8 +208,6 @@ const TEXTES = {
     nav_mosalia: "Mosalia",
     footer_privacy: "Privacy Policy",
     footer_legal_note: "Legal notice coming soon",
-    copy_email: "Copy lmj.hormesis@gmail.com",
-    copied_email: "Address copied",
 
     /* Studio Home */
     studio_meta_title: "LMJ Hormesis Gaming — Independent Mobile Game Studio",
@@ -234,7 +230,7 @@ const TEXTES = {
     mosalia_cta_browser: "Try in your browser",
     mosalia_reassurance: "Android 7.0+ · Free during closed test · No account · Offline",
     mosalia_reassurance_live: "Android 7.0+ · No account · Offline · Zero pay-to-win",
-    mosalia_mailto_help: "Opens a pre-filled email so you can receive your Google Play closed test invite.",
+    mosalia_mailto_help: "Opens a pre-filled email so you can receive your Google Play closed test invite. Nothing opens? Write to lmj.hormesis@gmail.com.",
     mosalia_optin_help: "Opens the official Google Play closed test opt-in page.",
     mosalia_zoom_hint: "Enlarge screenshot",
     mosalia_zoom_close: "Close preview",
@@ -325,7 +321,7 @@ const TEXTES = {
 })();
 
 /* --------------------------------------------------------------------------
-   5. MOTEUR DU SITE (langue sans cookie, catalogue, CTA, copie, zoom)
+   5. MOTEUR DU SITE (langue sans cookie, catalogue, CTA, zoom)
    -------------------------------------------------------------------------- */
 (function () {
   "use strict";
@@ -609,31 +605,6 @@ const TEXTES = {
     document.body.dataset.lang = lang;
   }
 
-  function setupCopyButtons() {
-    document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var lang = document.body.dataset.lang || "fr";
-        var doneText = TEXTES[lang].copied_email;
-        var defaultText = TEXTES[lang].copy_email;
-
-        function confirmCopy() {
-          btn.textContent = doneText + " ✓";
-          window.setTimeout(function () {
-            btn.textContent = TEXTES[document.body.dataset.lang || "fr"].copy_email;
-          }, 2200);
-        }
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(STUDIO_CONFIG.email).then(confirmCopy, function () {
-            window.prompt(defaultText, STUDIO_CONFIG.email);
-          });
-        } else {
-          window.prompt(defaultText, STUDIO_CONFIG.email);
-        }
-      });
-    });
-  }
-
   function setupLightbox() {
     var modal = document.getElementById("voile-zoom");
     var modalImg = document.getElementById("image-zoom");
@@ -684,7 +655,6 @@ const TEXTES = {
       });
     });
 
-    setupCopyButtons();
     setupLightbox();
   });
 })();
