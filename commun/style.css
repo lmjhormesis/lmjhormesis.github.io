@@ -1,0 +1,1061 @@
+/* ==========================================================================
+   LMJ Hormesis Gaming & Mosalia — Feuille de style partagée
+   Polices locales sans appel externe · Palette atelier de mosaïste, la nuit
+   ========================================================================== */
+
+@font-face {
+  font-family: "Marcellus";
+  src: url("polices/Marcellus-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("polices/AlegreyaSans-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("polices/AlegreyaSans-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("polices/AlegreyaSans-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("polices/AlegreyaSans-ExtraBold.woff") format("woff");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --page: #0b1026;
+  --carte: rgba(20, 28, 63, 0.84);
+  --carte-haute: rgba(28, 37, 82, 0.90);
+  --carte-pleine: #141c3f;
+  --trait: #2c3769;
+  --or: #e3b04b;
+  --or-clair: #f4d58a;
+  --or-fonce: #9b6f1f;
+  --sur-or: #2a1b05;
+  --pub: #8db8ec;
+  --encre: #efe6d2;
+  --encre-douce: #a7aecd;
+  --danger: #e0715a;
+
+  --rayon-bouton: 12px;
+  --rayon-carte: 14px;
+  --rayon-fenetre: 18px;
+  --rayon-pastille: 999px;
+
+  --font-titre: "Marcellus", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-corps: "Alegreya Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --max-largeur: 1040px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--page);
+  color: var(--encre);
+  font-family: var(--font-corps);
+  font-size: 16px;
+  line-height: 1.55;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--page);
+  background-image: radial-gradient(120% 60% at 50% -10%, rgba(227, 176, 75, 0.10), transparent 60%);
+  background-repeat: no-repeat;
+  color: var(--encre);
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--or-clair);
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--or-clair);
+  outline-offset: 3px;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 10px 16px;
+  background: var(--or);
+  color: var(--sur-or);
+  font-weight: 700;
+  border-radius: 0 0 8px 0;
+  z-index: 100;
+}
+
+.lien-evitement:focus {
+  left: 0;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: var(--max-largeur);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+main {
+  flex: 1;
+}
+
+/* --- En-tête minimaliste persistant --- */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(11, 16, 38, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(44, 55, 105, 0.72);
+}
+
+.entete-interne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 64px;
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--encre);
+  min-width: 0;
+}
+
+.marque:hover .marque-nom {
+  color: var(--or-clair);
+}
+
+.marque-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.marque-nom {
+  font-family: var(--font-titre);
+  font-size: 0.96rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--encre);
+  transition: color 0.18s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-outils {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.nav-lien {
+  color: var(--encre-douce);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 6px 4px;
+  transition: color 0.18s ease;
+}
+
+.nav-lien:hover,
+.nav-lien[aria-current="page"] {
+  color: var(--or-clair);
+}
+
+.selecteur-langue {
+  display: inline-flex;
+  align-items: center;
+  background: var(--carte-pleine);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-pastille);
+  padding: 2px;
+}
+
+.btn-langue {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--encre-douce);
+  font-family: var(--font-corps);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: var(--rayon-pastille);
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-langue:hover {
+  color: var(--encre);
+}
+
+.btn-langue[aria-pressed="true"] {
+  background: var(--or);
+  color: var(--sur-or);
+}
+
+/* --- Typographie & hiérarchie --- */
+
+.surtitre {
+  margin: 0 0 10px;
+  font-family: var(--font-corps);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--or);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  margin: 0;
+  color: var(--encre);
+  line-height: 1.18;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.1rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 1.24rem;
+  margin-bottom: 8px;
+  color: var(--or-clair);
+}
+
+.titre-mosalia {
+  font-family: var(--font-titre);
+  font-size: clamp(2.35rem, 7vw, 3.7rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fbe9b8 0%, #f4d58a 45%, #d9a846 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 720px) {
+  .titre-mosalia {
+    letter-spacing: 0.34em;
+  }
+}
+
+.accroche {
+  font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+  color: var(--encre);
+  margin: 0 0 24px;
+  max-width: 54ch;
+}
+
+.texte-doux {
+  color: var(--encre-douce);
+  margin: 0;
+}
+
+/* --- Hiérarchie de boutons à 3 niveaux --- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Niveau 1 : Action primaire (style exact du jeu) */
+.principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--rayon-bouton);
+  padding: 14px 22px;
+  background: linear-gradient(180deg, #f4d58a, #e3b04b 55%, #c48f2f);
+  color: var(--sur-or);
+  font-family: var(--font-titre);
+  font-size: 1.12rem;
+  letter-spacing: 0.03em;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #6d4c14, 0 12px 26px rgba(0, 0, 0, 0.35);
+  transition: filter 0.16s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.principal:hover {
+  filter: brightness(1.06);
+  color: var(--sur-or);
+}
+
+.principal:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #6d4c14, 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Niveau 2 : Action secondaire */
+.secondaire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-bouton);
+  padding: 13px 20px;
+  background: var(--carte-haute);
+  color: var(--encre);
+  font-family: var(--font-corps);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.secondaire:hover {
+  border-color: var(--or);
+  color: var(--or-clair);
+  background: rgba(36, 48, 102, 0.94);
+}
+
+/* Niveau 3 : Action tertiaire (discrète) */
+.tertiaire {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: var(--encre-douce);
+  font-family: var(--font-corps);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(167, 174, 205, 0.45);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.tertiaire:hover {
+  color: var(--or-clair);
+  text-decoration-color: var(--or-clair);
+}
+
+.reassurance {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.reassurance-aide {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--encre-douce);
+}
+
+.pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--rayon-pastille);
+  background: var(--carte-pleine);
+  border: 1px solid var(--trait);
+  color: var(--encre-douce);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.pastille-statut {
+  border-color: rgba(227, 176, 75, 0.45);
+  color: var(--or-clair);
+  background: rgba(227, 176, 75, 0.08);
+  font-weight: 700;
+}
+
+/* --- Sections & cartes --- */
+
+.section {
+  padding: 48px 0;
+}
+
+.section-hero {
+  padding: 44px 0 52px;
+}
+
+.separateur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto;
+  max-width: var(--max-largeur);
+  padding: 0 20px;
+}
+
+.separateur::before,
+.separateur::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, var(--trait), transparent);
+}
+
+.losange {
+  width: 8px;
+  height: 8px;
+  background: var(--or);
+  transform: rotate(45deg);
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  padding: 24px;
+}
+
+/* --- Accueil Studio --- */
+
+/* Les marges de gauche et de droite restent celles de .conteneur : le texte ne touche pas le bord
+   du téléphone, et s'aligne sur la suite de la page. */
+.studio-hero {
+  padding-top: 52px;
+  padding-bottom: 36px;
+}
+
+.studio-entete-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+
+.studio-logo-grand {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.studio-bio {
+  margin: 16px 0 0;
+  font-size: 1.12rem;
+  color: var(--encre-douce);
+  max-width: 60ch;
+}
+
+/* Carte vedette (1 seul jeu) */
+.catalogue-liste.un-jeu .carte-jeu {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 22px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-fenetre);
+}
+
+@media (min-width: 780px) {
+  .catalogue-liste.un-jeu .carte-jeu {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 32px;
+    padding: 28px;
+  }
+}
+
+/* Grille automatique dès qu'un 2e jeu est ajouté */
+.catalogue-liste.plusieurs-jeux {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 760px) {
+  .catalogue-liste.plusieurs-jeux {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.catalogue-liste.plusieurs-jeux .carte-jeu {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-fenetre);
+}
+
+.carte-jeu-visuel {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--trait);
+  background: var(--carte-pleine);
+  display: block;
+}
+
+.carte-jeu-visuel img {
+  width: 100%;
+  aspect-ratio: 1024 / 500;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.carte-jeu-visuel:hover img {
+  transform: scale(1.02);
+}
+
+.carte-jeu-corps h3 {
+  font-size: 1.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 10px 0 10px;
+}
+
+.carte-jeu-corps p {
+  margin: 0 0 18px;
+  color: var(--encre);
+  font-size: 1.06rem;
+}
+
+/* --- Page Mosalia : Hero --- */
+
+.mosalia-hero-grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 34px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .mosalia-hero-grille {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 44px;
+  }
+}
+
+.cadre-ecran {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 280px;
+  border-radius: var(--rayon-fenetre);
+  padding: 8px;
+  background: linear-gradient(180deg, rgba(44, 55, 105, 0.7), rgba(20, 28, 63, 0.95));
+  border: 1px solid var(--trait);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(227, 176, 75, 0.08);
+}
+
+@media (min-width: 820px) {
+  .cadre-ecran {
+    max-width: 300px;
+  }
+}
+
+.cadre-ecran img,
+.cadre-ecran video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.declencheur-zoom {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  width: 100%;
+  display: block;
+  cursor: zoom-in;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.declencheur-zoom img {
+  transition: transform 0.22s ease;
+}
+
+.declencheur-zoom:hover img {
+  transform: scale(1.015);
+}
+
+/* --- Page Mosalia : 3 étapes gameplay --- */
+
+.section-intro {
+  max-width: 60ch;
+  margin-bottom: 28px;
+}
+
+.grille-etapes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 780px) {
+  .grille-etapes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.carte-etape {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.etape-visuel {
+  width: 100%;
+  max-width: 230px;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--trait);
+  background: var(--carte-pleine);
+}
+
+.etape-visuel img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.etape-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(227, 176, 75, 0.14);
+  border: 1px solid rgba(227, 176, 75, 0.45);
+  color: var(--or-clair);
+  font-family: var(--font-titre);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.carte-etape p {
+  margin: 0;
+  color: var(--encre-douce);
+  font-size: 0.98rem;
+}
+
+/* --- Page Mosalia : Variété & Décors --- */
+
+.grille-variete {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+@media (min-width: 820px) {
+  .grille-variete {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 40px;
+  }
+}
+
+.duo-captures {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.capture-mini {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--trait);
+  background: var(--carte-pleine);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.capture-mini img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.liste-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.liste-points li {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  padding: 18px 20px;
+}
+
+.liste-points p {
+  margin: 0;
+  color: var(--encre-douce);
+}
+
+.frise-tesselles {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tesselle {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* --- Page Mosalia : Engagements / Confiance --- */
+
+.grille-engagements {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 760px) {
+  .grille-engagements {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.carte-engagement {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  padding: 22px;
+}
+
+.carte-engagement p {
+  margin: 0;
+  color: var(--encre-douce);
+  font-size: 0.98rem;
+}
+
+/* --- FAQ accordéon (progressive disclosure) --- */
+
+.faq-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.faq-item {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-carte);
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(227, 176, 75, 0.55);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 20px;
+  font-weight: 700;
+  font-size: 1.03rem;
+  color: var(--encre);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-corps);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--or);
+  line-height: 1;
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-reponse {
+  margin: 0;
+  padding: 0 20px 18px;
+  color: var(--encre-douce);
+  font-size: 0.98rem;
+}
+
+/* --- Appel final --- */
+
+.carte-cta-final {
+  background: linear-gradient(180deg, rgba(28, 37, 82, 0.85), rgba(20, 28, 63, 0.92));
+  border: 1px solid rgba(227, 176, 75, 0.4);
+  border-radius: var(--rayon-fenetre);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.carte-cta-final p {
+  max-width: 54ch;
+  margin: 0 auto 22px;
+  color: var(--encre-douce);
+}
+
+.carte-cta-final .actions {
+  justify-content: center;
+}
+
+.carte-cta-final .reassurance {
+  justify-content: center;
+}
+
+/* --- Pied de page --- */
+
+.pied {
+  margin-top: 36px;
+  border-top: 1px solid rgba(44, 55, 105, 0.72);
+  padding: 28px 0 36px;
+  color: var(--encre-douce);
+  font-size: 0.92rem;
+}
+
+.pied-interne {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .pied-interne {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.pied-marque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pied-marque img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.pied-liens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.pied-liens a {
+  color: var(--encre-douce);
+}
+
+.pied-liens a:hover {
+  color: var(--or-clair);
+}
+
+/* --- Lightbox pour agrandir une capture --- */
+
+.voile-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(5, 7, 18, 0.78);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.voile-zoom[hidden] {
+  display: none;
+}
+
+.fenetre-zoom {
+  position: relative;
+  max-width: min(440px, 92vw);
+  max-height: 90vh;
+  background: var(--carte-pleine);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon-fenetre);
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.fenetre-zoom img {
+  max-height: calc(90vh - 26px);
+  width: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.fermer-zoom {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--trait);
+  background: var(--carte-pleine);
+  color: var(--encre);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.fermer-zoom:hover {
+  border-color: var(--or);
+  color: var(--or-clair);
+}
+
+/* --- Petits écrans --- */
+
+@media (max-width: 520px) {
+  /* Le nom du studio passe sur deux lignes au lieu d'être coupé (« LMJ HORMESIS… »). */
+  .marque-nom {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .principal,
+  .secondaire {
+    width: 100%;
+  }
+
+  .section {
+    padding: 36px 0;
+  }
+
+  .section-hero {
+    padding: 30px 0 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

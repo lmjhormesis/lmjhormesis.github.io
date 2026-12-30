@@ -1,17 +1,341 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mosalia</title><style>
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(120% 420px at 50% 0, #17204a 0, #0b1026 100%) no-repeat #0b1026; color: #efe6d2; font: 18px/1.6 system-ui, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-h1 { font: 400 clamp(1.6rem, 8vw, 2rem)/1.2 Georgia, 'Noto Serif CJK JP', serif; color: #f2d58a; margin: 24px 0 8px; hyphens: auto; overflow-wrap: break-word; }
-h2 { font-size: 1.12rem; color: #f2d58a; margin: 28px 0 4px; }
-p { margin: 0; }
-.maj { color: #aab2d8; font-size: .95rem; }
-a { color: #9cc4f5; overflow-wrap: anywhere; }
-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-nav button { background: #1b2350; color: #dfe4f7; border: 1px solid #39427a; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .95rem; cursor: pointer; }
-nav button[aria-pressed="true"] { background: #e3b04b; border-color: #e3b04b; color: #2a1b05; font-weight: 700; }
-nav button:focus-visible, a:focus-visible { outline: 3px solid #9cc4f5; outline-offset: 2px; }
-</style></head>
-<body><main><h1>Mosalia</h1><p class="maj">LMJ Hormesis Gaming</p><p lang="fr" style="margin-top:20px">Un puzzle de blocs : pose les pièces, efface les lignes et dévoile l’image cachée dessous.<br><a href="confidentialite/#fr">Politique de confidentialité</a></p><p lang="en" style="margin-top:20px">A block puzzle: fit the pieces, clear the lines and uncover the picture hidden below.<br><a href="confidentialite/#en">Privacy policy</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mosalia — Puzzle de blocs sur Android · LMJ Hormesis Gaming</title>
+  <meta name="description" content="Pose les pièces, efface les lignes et dévoile l’image cachée dessous. Sans chrono, hors connexion, zéro pay-to-win. Rejoins le test fermé sur Android ou essaie dans le navigateur.">
+  <meta name="theme-color" content="#0b1026">
+  <link rel="icon" type="image/png" href="images/favicon-48.png">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <link rel="canonical" href="https://lmjhormesis.github.io/mosalia/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mosalia — Puzzle de blocs sur Android">
+  <meta property="og:description" content="Pose les pièces, efface les lignes et dévoile l’image cachée dessous. Sans chrono, hors connexion, zéro pay-to-win.">
+  <meta property="og:url" content="https://lmjhormesis.github.io/mosalia/">
+  <meta property="og:image" content="https://lmjhormesis.github.io/mosalia/images/partage.jpg">
+  <link rel="stylesheet" href="../commun/style.css">
+</head>
+<body data-page="mosalia">
+  <a class="lien-evitement" href="#contenu" data-i18n="skip">Aller au contenu principal</a>
+
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="marque" href="../" data-nav-href="../">
+        <img class="marque-logo" src="../commun/logo.webp" alt="Logo LMJ Hormesis Gaming" width="34" height="34">
+        <span class="marque-nom">LMJ Hormesis Gaming</span>
+      </a>
+
+      <nav class="nav-outils" aria-label="Navigation principale">
+        <a class="nav-lien" href="../" data-nav-href="../" data-i18n="nav_home">Accueil</a>
+        <div class="selecteur-langue" role="group" aria-label="Langue">
+          <button type="button" class="btn-langue" data-set-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="btn-langue" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- 1. HERO : test des 5 secondes + duo d'actions hiérarchisé -->
+    <section class="section-hero">
+      <div class="conteneur mosalia-hero-grille">
+        <div>
+          <p id="mosalia-hero-eyebrow" class="surtitre" data-i18n="mosalia_eyebrow">Puzzle de blocs · Android · Test fermé</p>
+          <h1 class="titre-mosalia">MOSALIA</h1>
+          <p class="accroche" data-i18n="mosalia_tagline">
+            Pose les pièces, efface les lignes et dévoile l’image cachée dessous.
+          </p>
+
+          <div class="actions">
+            <a class="principal"
+               href="mailto:lmj.hormesis@gmail.com?subject=Mosalia%20%E2%80%94%20Inscription%20au%20test%20ferm%C3%A9%20Android"
+               data-cta-mosalia-primary>
+              Devenir testeur (Android)
+            </a>
+            <a class="secondaire" href="jouer/" data-cta-mosalia-browser>
+              Essayer dans le navigateur
+            </a>
+          </div>
+
+          <p id="mosalia-hero-reassurance" class="reassurance" data-i18n="mosalia_reassurance">
+            Android 7.0+ · Gratuit en test fermé · Sans compte · Hors connexion
+          </p>
+          <p id="mosalia-cta-help" class="reassurance-aide" data-i18n="mosalia_mailto_help">
+            Ouvre un message pré-rempli pour recevoir ton invitation au test fermé sur Google Play.
+          </p>
+          <button type="button" class="tertiaire" data-copy-email data-i18n="copy_email">
+            Copier lmj.hormesis@gmail.com
+          </button>
+        </div>
+
+        <div id="mosalia-hero-frame" class="cadre-ecran">
+          <button type="button" class="declencheur-zoom" data-i18n-aria="mosalia_zoom_hint" aria-label="Agrandir la capture d’écran">
+            <img src="images/fr/partie.webp"
+                 data-img-fr="images/fr/partie.webp"
+                 data-img-en="images/en/partie.webp"
+                 alt="Partie de Mosalia en décor Terre cuite, montrant un chien en partie découvert sous la grille"
+                 data-alt-fr="Partie de Mosalia en décor Terre cuite, montrant un chien en partie découvert sous la grille"
+                 data-alt-en="Mosalia gameplay in Terracotta theme, showing a dog partially uncovered beneath the board"
+                 width="1080" height="1920">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="separateur" aria-hidden="true"><span class="losange"></span></div>
+
+    <!-- 2. COMMENT ON JOUE : 3 scènes concrètes -->
+    <section class="section" aria-labelledby="titre-etapes">
+      <div class="conteneur">
+        <div class="section-intro">
+          <p class="surtitre" data-i18n="steps_eyebrow">Comment on joue</p>
+          <h2 id="titre-etapes" data-i18n="steps_h2">Un geste simple, une image qui apparaît case après case</h2>
+        </div>
+
+        <div class="grille-etapes">
+          <article class="carte-etape">
+            <div class="etape-visuel">
+              <button type="button" class="declencheur-zoom" data-i18n-aria="mosalia_zoom_hint" aria-label="Agrandir la capture d’écran">
+                <img src="images/fr/partie.webp"
+                     data-img-fr="images/fr/partie.webp"
+                     data-img-en="images/en/partie.webp"
+                     alt="Grille 8 par 8 de Mosalia avec trois pièces prêtes à être posées"
+                     data-alt-fr="Grille 8 par 8 de Mosalia avec trois pièces prêtes à être posées"
+                     data-alt-en="Mosalia 8 by 8 grid with three pieces ready to place"
+                     width="1080" height="1920" loading="lazy">
+              </button>
+            </div>
+            <div>
+              <span class="etape-numero" aria-hidden="true">1</span>
+              <h3 data-i18n="step1_h3">Glisse tes pièces sans chrono</h3>
+              <p data-i18n="step1_p">Trois pièces t’attendent sous une grille de 8 × 8. Pose-les où tu veux : chaque rangée ou colonne pleine s’efface et découvre 8 cases de l’image cachée dessous.</p>
+            </div>
+          </article>
+
+          <article class="carte-etape">
+            <div class="etape-visuel">
+              <button type="button" class="declencheur-zoom" data-i18n-aria="mosalia_zoom_hint" aria-label="Agrandir la capture d’écran">
+                <img src="images/fr/ligne-pure.webp"
+                     data-img-fr="images/fr/ligne-pure.webp"
+                     data-img-en="images/en/ligne-pure.webp"
+                     alt="Ligne d’une seule couleur effacée en décor Nuit étoilée avec bonus multiplicateur"
+                     data-alt-fr="Ligne d’une seule couleur effacée en décor Nuit étoilée avec bonus multiplicateur"
+                     data-alt-en="Single-color line cleared in Starry Night theme with a 4x multiplier bonus"
+                     width="1080" height="1920" loading="lazy">
+              </button>
+            </div>
+            <div>
+              <span class="etape-numero" aria-hidden="true">2</span>
+              <h3 data-i18n="step2_h3">Vise la couleur pure ×4</h3>
+              <p data-i18n="step2_p">Une ligne d’une seule couleur rapporte 4 fois plus de points, une ligne de deux couleurs 2 fois plus. Enchaîne les lignes pour faire monter le multiplicateur.</p>
+            </div>
+          </article>
+
+          <article class="carte-etape">
+            <div class="etape-visuel">
+              <button type="button" class="declencheur-zoom" data-i18n-aria="mosalia_zoom_hint" aria-label="Agrandir la capture d’écran">
+                <img src="images/fr/atelier.webp"
+                     data-img-fr="images/fr/atelier.webp"
+                     data-img-en="images/en/atelier.webp"
+                     alt="Écran de l’Atelier rassemblant la collection d’images terminées dans Mosalia"
+                     data-alt-fr="Écran de l’Atelier rassemblant la collection d’images terminées dans Mosalia"
+                     data-alt-en="Workshop screen displaying the collection of completed pictures in Mosalia"
+                     width="1080" height="1920" loading="lazy">
+              </button>
+            </div>
+            <div>
+              <span class="etape-numero" aria-hidden="true">3</span>
+              <h3 data-i18n="step3_h3">Complète ton Atelier</h3>
+              <p data-i18n="step3_p">Ce qui est découvert le reste, même d’une partie à l’autre. Finis une image pour l’ajouter à ta collection et commencer la suivante (8 animaux dans la première série).</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="separateur" aria-hidden="true"><span class="losange"></span></div>
+
+    <!-- 3. VARIÉTÉ & CONFORT : Mosaïque du jour, décors, accessibilité -->
+    <section class="section" aria-labelledby="titre-variete">
+      <div class="conteneur">
+        <div class="section-intro">
+          <p class="surtitre" data-i18n="variety_eyebrow">À ton rythme, à ton goût</p>
+          <h2 id="titre-variete" data-i18n="variety_h2">Un défi quotidien et neuf matières d’atelier</h2>
+        </div>
+
+        <div class="grille-variete">
+          <div class="duo-captures">
+            <div class="capture-mini">
+              <button type="button" class="declencheur-zoom" data-i18n-aria="mosalia_zoom_hint" aria-label="Agrandir la capture d’écran">
+                <img src="images/fr/mosaique-du-jour.webp"
+                     data-img-fr="images/fr/mosaique-du-jour.webp"
+                     data-img-en="images/en/mosaique-du-jour.webp"
+                     alt="Mosaïque du jour et son calendrier dans Mosalia"
+                     data-alt-fr="Mosaïque du jour et son calendrier dans Mosalia"
+                     data-alt-en="Daily Mosaic puzzle and calendar in Mosalia"
+                     width="1080" height="1920" loading="lazy">
+              </button>
+            </div>
+            <div class="capture-mini">
+              <button type="button" class="declencheur-zoom" data-i18n-aria="mosalia_zoom_hint" aria-label="Agrandir la capture d’écran">
+                <img src="images/fr/decors.webp"
+                     data-img-fr="images/fr/decors.webp"
+                     data-img-en="images/en/decors.webp"
+                     alt="Aperçu des décors Vitrail, Quartz rose et Azulejos de Lisbonne"
+                     data-alt-fr="Aperçu des décors Vitrail, Quartz rose et Azulejos de Lisbonne"
+                     data-alt-en="Preview of Stained Glass, Rose Quartz, and Lisbon Azulejos themes"
+                     width="1080" height="1920" loading="lazy">
+              </button>
+            </div>
+          </div>
+
+          <ul class="liste-points">
+            <li>
+              <h3 data-i18n="var1_h3">Mosaïque du jour</h3>
+              <p data-i18n="var1_p">Chaque jour, les mêmes pièces pour tout le monde, avec un objectif de 1 500 points.</p>
+            </li>
+            <li>
+              <h3 data-i18n="var2_h3">Neuf décors et quatre fonds animés</h3>
+              <p data-i18n="var2_p">Terre cuite, quartz rose, kintsugi, marbres antiques, verre de mer, vitrail, azulejos de Lisbonne, or de Byzance et nuit étoilée. Chacun change la matière des pièces, les sons et les effets, jamais les règles. Cinq décors sont inclus ou se débloquent en jouant ; les quatre autres seront proposés en achat facultatif à la sortie.</p>
+              <div class="frise-tesselles" aria-hidden="true">
+                <span class="tesselle" style="background:#c8553d"></span>
+                <span class="tesselle" style="background:#e3a83a"></span>
+                <span class="tesselle" style="background:#3f8f6c"></span>
+                <span class="tesselle" style="background:#3270b5"></span>
+                <span class="tesselle" style="background:#e8e0cf"></span>
+                <span class="tesselle" style="background:#7d3f6e"></span>
+              </div>
+            </li>
+            <li>
+              <h3 data-i18n="var3_h3">Pensé pour le confort</h3>
+              <p data-i18n="var3_p">Quatre paysages animés au rendu de peinture, un réglage daltonien qui ajoute un signe distinct sur chaque couleur, et sept langues intégrées.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="separateur" aria-hidden="true"><span class="losange"></span></div>
+
+    <!-- 4. ENGAGEMENTS & MODÈLE ÉCONOMIQUE -->
+    <section class="section" aria-labelledby="titre-engagements">
+      <div class="conteneur">
+        <div class="section-intro">
+          <p class="surtitre" data-i18n="trust_eyebrow">Un jeu qui respecte ton temps</p>
+          <h2 id="titre-engagements" data-i18n="trust_h2">Règles claires, zéro pay-to-win</h2>
+        </div>
+
+        <div class="grille-engagements">
+          <article class="carte-engagement">
+            <h3 data-i18n="trust1_h3">Pas de chrono, pas de vies à attendre</h3>
+            <p data-i18n="trust1_p">Une partie dure le temps que tu lui donnes. Tu peux fermer le jeu et reprendre exactement là où tu l’avais laissé.</p>
+          </article>
+          <article class="carte-engagement">
+            <h3 data-i18n="trust2_h3">Un modèle économique annoncé sans détour</h3>
+            <p data-i18n="trust2_p">Aujourd’hui en test fermé : gratuit, sans pub et sans achat. À la sortie publique, le jeu restera gratuit avec des pubs et des achats facultatifs (décors ou option sans pub imposée). Rien ne rend plus fort ; les éclats se gagnent uniquement en jouant.</p>
+          </article>
+          <article class="carte-engagement">
+            <h3 data-i18n="trust3_h3">Pratiques écartées</h3>
+            <p data-i18n="trust3_p">Aucun compte requis, aucune donnée personnelle recueillie, pas de coffres payants au hasard, pas de faux comptes à rebours et pas de difficulté gonflée pour vendre une aide.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="separateur" aria-hidden="true"><span class="losange"></span></div>
+
+    <!-- 5. QUESTIONS FRÉQUENTES (progressive disclosure) -->
+    <section class="section" aria-labelledby="titre-faq">
+      <div class="conteneur">
+        <div class="section-intro">
+          <p class="surtitre" data-i18n="faq_eyebrow">Questions fréquentes</p>
+          <h2 id="titre-faq" data-i18n="faq_h2">Tout savoir avant de lancer une partie</h2>
+        </div>
+
+        <div class="faq-liste">
+          <details class="faq-item">
+            <summary data-i18n="faq1_q">Faut-il créer un compte ?</summary>
+            <p class="faq-reponse" data-i18n="faq1_a">Non. Le jeu ne recueille aucune donnée personnelle.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq2_q">Est-ce difficile à prendre en main ?</summary>
+            <p class="faq-reponse" data-i18n="faq2_a">Il n’y a qu’un geste, faire glisser une pièce, et un doigt dessiné le montre dès la première partie.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq3_q">Ma progression est-elle gardée ?</summary>
+            <p class="faq-reponse" data-i18n="faq3_a">Oui, sur le téléphone, partie en cours comprise. Désinstaller le jeu l’efface du téléphone ; la sauvegarde Android peut en garder une copie.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq4_q">Faut-il une connexion ?</summary>
+            <p class="faq-reponse" data-i18n="faq4_a">Non. L’application fonctionne hors connexion et ne fait aucun appel réseau.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq5_q">Existe-t-il sur iPhone ?</summary>
+            <p class="faq-reponse" data-i18n="faq5_a">Non, l’application est sur Android seulement (7.0 ou plus récent). Tu peux tout de même essayer le jeu dans un navigateur.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq6_q">Et si je distingue mal certaines couleurs ?</summary>
+            <p class="faq-reponse" data-i18n="faq6_a">Un réglage dans le jeu ajoute un signe différent sur chaque couleur.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq7_q">Dans quelles langues ?</summary>
+            <p class="faq-reponse" data-i18n="faq7_a">Sept : français, anglais, allemand, espagnol, portugais du Brésil, japonais et chinois traditionnel.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. APPEL FINAL -->
+    <section class="section" aria-labelledby="mosalia-final-h2">
+      <div class="conteneur">
+        <div class="carte-cta-final">
+          <p id="mosalia-final-eyebrow" class="surtitre" data-i18n="final_eyebrow">Test fermé Android</p>
+          <h2 id="mosalia-final-h2" data-i18n="final_h2">Envie d’essayer Mosalia avant sa sortie ?</h2>
+          <p id="mosalia-final-p" data-i18n="final_p">
+            Mosalia prépare sa publication sur Google Play. Rejoins le test fermé sur Android pour aider à le finaliser, ou lance déjà une partie dans ton navigateur.
+          </p>
+          <div class="actions">
+            <a class="principal"
+               href="mailto:lmj.hormesis@gmail.com?subject=Mosalia%20%E2%80%94%20Inscription%20au%20test%20ferm%C3%A9%20Android"
+               data-cta-mosalia-primary>
+              Devenir testeur (Android)
+            </a>
+            <a class="secondaire" href="jouer/" data-cta-mosalia-browser>
+              Essayer dans le navigateur
+            </a>
+          </div>
+          <button type="button" class="tertiaire" data-copy-email data-i18n="copy_email">
+            Copier lmj.hormesis@gmail.com
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-interne">
+      <div class="pied-marque">
+        <img src="../commun/logo.webp" alt="" width="26" height="26" aria-hidden="true">
+        <a href="../" data-nav-href="../">LMJ Hormesis Gaming</a>
+      </div>
+      <div class="pied-liens">
+        <a href="mailto:lmj.hormesis@gmail.com">lmj.hormesis@gmail.com</a>
+        <a href="confidentialite/#fr" data-privacy-base="confidentialite/" data-i18n="footer_privacy">Confidentialité</a>
+        <!-- Emplacement prévu pour les futures mentions légales et conditions d'utilisation -->
+        <span data-i18n="footer_legal_note">Mentions légales à venir</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Aperçu agrandi (lightbox) avec bouton Fermer explicite + clic extérieur + Échap -->
+  <div id="voile-zoom" class="voile-zoom" role="dialog" aria-modal="true" hidden>
+    <div class="fenetre-zoom">
+      <button type="button" id="fermer-zoom" class="fermer-zoom" data-i18n-aria="mosalia_zoom_close" aria-label="Fermer l’aperçu">&times;</button>
+      <img id="image-zoom" alt="">
+    </div>
+  </div>
+
+  <script src="../commun/site.js" defer></script>
+</body>
+</html>
