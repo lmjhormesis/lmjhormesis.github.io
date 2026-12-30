@@ -313,8 +313,18 @@ const TEXTES = {
     if (urlLang === "fr" || urlLang === "en") {
       return urlLang;
     }
+    return browserLang();
+  }
+
+  function browserLang() {
     var navLang = (navigator.language || "fr").toLowerCase();
     return navLang.indexOf("fr") === 0 ? "fr" : "en";
+  }
+
+  /* Le français s'écrit aussi dans l'adresse si le navigateur est dans une autre
+     langue, sinon ce choix se perd au changement de page. */
+  function needsLangParam(lang) {
+    return lang === "en" || browserLang() !== lang;
   }
 
   function buildMailto(lang) {
@@ -336,8 +346,8 @@ const TEXTES = {
     var parts = url.split("#");
     var base = parts[0].split("?")[0];
     var hash = parts[1] ? "#" + parts[1] : "";
-    if (lang === "en") {
-      return base + "?lang=en" + hash;
+    if (needsLangParam(lang)) {
+      return base + "?lang=" + lang + hash;
     }
     return base + hash;
   }
@@ -575,8 +585,8 @@ const TEXTES = {
 
     if (updateUrl && window.history && window.history.replaceState) {
       var url = new URL(window.location.href);
-      if (lang === "en") {
-        url.searchParams.set("lang", "en");
+      if (needsLangParam(lang)) {
+        url.searchParams.set("lang", lang);
       } else {
         url.searchParams.delete("lang");
       }
